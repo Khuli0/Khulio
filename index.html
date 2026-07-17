@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khuli0 — Desenvolvimento Web Premium</title>
+    <link rel="icon" href="assets/images/favicon.PNG"
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+
+    <!-- Custom Premium Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white text-preto dark:bg-[#050505] dark:text-white font-sans antialiased selection:bg-royal selection:text-white theme-transition">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-5 nav-glass bg-white/75 dark:bg-preto/75 border-b border-gray-100 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-xl font-bold tracking-tight font-display flex items-center gap-2 text-preto dark:text-white">
+                Khuli0
+            </a>
+
+            <!-- Menu Links (Desktop) -->
+            <div class="hidden md:flex space-x-10 text-sm font-medium tracking-wide text-gray-500 dark:text-gray-400">
+                <a href="#inicio" class="hover:text-preto dark:hover:text-white transition-colors">Início</a>
+                <a href="#servicos" class="hover:text-preto dark:hover:text-white transition-colors">Serviços</a>
+                <a href="#portfolio" class="hover:text-preto dark:hover:text-white transition-colors">Portfólio</a>
+                <a href="#sobre" class="hover:text-preto dark:hover:text-white transition-colors">Sobre</a>
+                <a href="#footer" class="hover:text-preto dark:hover:text-white transition-colors">Contato</a>
+            </div>
+
+            <!-- Right Controls (Theme Switcher & CTA) -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2.5 rounded-full border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-300" aria-label="Alternar tema">
+                    <!-- Sun Icon (Visible in dark mode) -->
+                    <svg id="theme-toggle-sun-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <!-- Moon Icon (Visible in light mode) -->
+                    <svg id="theme-toggle-moon-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/5553981043015?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento" class="bg-royal text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-royal/20">
+                        Solicitar orçamento
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menu-toggle" class="md:hidden text-gray-500 dark:text-gray-400 hover:text-preto dark:hover:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-preto border-b border-gray-100 dark:border-white/5 px-6 py-6 space-y-4 text-center">
+            <a href="#inicio" class="block text-gray-500 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors py-2">Início</a>
+            <a href="#servicos" class="block text-gray-500 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors py-2">Serviços</a>
+            <a href="#portfolio" class="block text-gray-500 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors py-2">Portfólio</a>
+            <a href="#sobre" class="block text-gray-500 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors py-2">Sobre</a>
+            <a href="#contato" class="block text-gray-500 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors py-2">Contato</a>
+            <a href="https://wa.me/5553981043015?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento" class="mobile-cta-btn inline-block w-full bg-royal text-white py-3 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all">
+                Solicitar orçamento
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen pt-36 pb-24 flex items-center justify-center overflow-hidden bg-white dark:bg-[#050505]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+            <!-- Left Side: Copywriting -->
+            <div class="lg:col-span-7 flex flex-col justify-center reveal">
+                <div class="inline-flex items-center gap-2 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-royal animate-pulse"></span>
+                    <p class="text-xs font-semibold tracking-widest text-gray-500 dark:text-gray-400 uppercase">DESENVOLVIMENTO WEB PREMIUM</p>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-[1.1] mb-8 font-display text-preto dark:text-white">
+                    Sites que conectam.<br>
+                    Design que <span class="text-royal">converte.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10 max-w-xl leading-relaxed">
+                    Criamos sites rápidos, modernos e altamente estratégicos para marcas que exigem exclusividade, alta performance e resultados excepcionais no mundo digital.
+                </p>
+
+                <!-- Hero Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+                    <a href="https://wa.me/5553981043015?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento" class="bg-royal text-white text-center px-8 py-4 rounded-full text-sm font-semibold hover:bg-blue-700 hover:scale-[1.02] transition-all duration-300 shadow-xl shadow-royal/35">
+                        Solicitar orçamento
+                    </a>
+                    <a href="#portfolio" class="text-preto dark:text-white text-center px-8 py-4 rounded-full text-sm font-semibold border border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30 hover:bg-gray-50 dark:hover:bg-white/5 transition-all duration-300">
+                        Ver projetos
+                    </a>
+                </div>
+
+
+            </div>
+
+            <!-- Right Side: Clean Perspective Laptop Mockup (Always Dark/Sleek for high-end contrast) -->
+            <div class="lg:col-span-5 relative flex justify-center items-center reveal">
+                <!-- Soft Backlight Ambient Glow -->
+                <div class="absolute w-[130%] h-[130%] ambient-glow -z-10"></div>
+
+                <!-- High-End Laptop Frame (Stays dark in light theme for exceptional contrast) -->
+                <div class="w-full max-w-[480px]">
+                    <div class="relative bg-[#121212] rounded-t-2xl p-3 pb-0 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] border border-white/10">
+                        <!-- Simulated Elegant Website Display (Always premium dark mode visual to contrast beautifully) -->
+                        <div class="bg-[#1c1c1e] rounded-t-lg aspect-video overflow-hidden relative border border-white/5">
+                            <!-- Premium UI Mockup inside display -->
+                            <div class="w-full h-full p-5 flex flex-col justify-between text-[10px] text-gray-400">
+                                <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                                    <div class="flex space-x-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                                    </div>
+                                    <div class="bg-white/5 px-4 py-1 rounded text-[8px] tracking-wide text-gray-400">khuli0.com</div>
+                                    <div class="w-4 h-4"></div>
+                                </div>
+                                <div class="flex-1 py-4 flex flex-col justify-center">
+                                    <p class="text-royal font-semibold text-[8px] uppercase tracking-widest mb-1">Khuli0</p>
+                                    <h3 class="text-white text-base font-bold tracking-tight mb-2 font-display">A nova era digital.</h3>
+                                    <div class="w-2/3 h-1.5 bg-white/10 rounded mb-4"></div>
+                                    <div class="flex gap-3">
+                                        <div class="flex-1 h-12 bg-white/5 rounded p-2 flex flex-col justify-between border border-transparent">
+                                            <div class="w-8 h-1 bg-royal rounded"></div>
+                                            <div class="w-12 h-1 bg-white/10 rounded"></div>
+                                        </div>
+                                        <div class="flex-1 h-12 bg-white/5 rounded p-2 flex flex-col justify-between border border-transparent">
+                                            <div class="w-8 h-1 bg-white/20 rounded"></div>
+                                            <div class="w-10 h-1 bg-white/10 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Laptop Keyboard Base (Stays dark to complete the high-end mockup) -->
+                    <div class="bg-[#2d2d2f] h-3.5 rounded-b-xl w-[106%] -ml-[3%] relative shadow-2xl border-t border-white/20">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-[#1a1a1c] rounded-b-md"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="py-32 bg-gray-50 dark:bg-[#0b0b0d] border-y border-gray-100 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-24 reveal">
+                <p class="text-xs font-bold tracking-widest text-royal uppercase mb-3">O QUE FAZEMOS</p>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight font-display leading-[1.15] text-preto dark:text-white">
+                    Soluções que impulsionam<br>sua presença digital.
+                </h2>
+            </div>
+
+            <!-- Grid 4 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white dark:bg-[#121214] p-10 rounded-3xl border border-gray-100 dark:border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.02)] hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between min-h-[260px] reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-royal/10 flex items-center justify-center text-royal mb-8">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3 text-preto dark:text-white">Desenvolvimento</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Sites institucionais elegantes, responsivos e estruturados com o código mais limpo e moderno.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white dark:bg-[#121214] p-10 rounded-3xl border border-gray-100 dark:border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.02)] hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between min-h-[260px] reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-royal/10 flex items-center justify-center text-royal mb-8">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3 text-preto dark:text-white">Landing Pages</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Páginas de alta performance com design meticulosamente planejado para conversões extremas.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white dark:bg-[#121214] p-10 rounded-3xl border border-gray-100 dark:border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.02)] hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between min-h-[260px] reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-royal/10 flex items-center justify-center text-royal mb-8">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3 text-preto dark:text-white">Lojas Virtuais</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">E-commerces escaláveis, rápidos e robustos focados totalmente na melhor jornada de checkout.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white dark:bg-[#121214] p-10 rounded-3xl border border-gray-100 dark:border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.02)] hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between min-h-[260px] reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-royal/10 flex items-center justify-center text-royal mb-8">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold tracking-tight mb-3 text-preto dark:text-white">Performance e SEO</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Velocidade máxima de carregamento (Core Web Vitals) e indexação no topo das buscas orgânicas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio Section -->
+    <section id="portfolio" class="py-36 bg-white dark:bg-[#050505]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-28 reveal">
+                <p class="text-xs font-bold tracking-widest text-royal uppercase mb-3">TRABALHOS RECENTES</p>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight font-display leading-[1.15] text-preto dark:text-white">
+                    Projetos que entregam<br>resultados estruturados.
+                </h2>
+            </div>
+
+            <!-- Portfolio Projects -->
+            <div class="space-y-40">
+                <!-- Project 1 -->
+                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                    <!-- Project Preview -->
+                    <div class="lg:col-span-7 bg-gray-50 dark:bg-[#111] rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 aspect-[16/10] relative flex items-center justify-center p-8">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-royal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="w-11/12 bg-white dark:bg-[#1c1c1e] rounded-xl shadow-2xl border border-gray-100 dark:border-white/10 aspect-video overflow-hidden transition-transform duration-700 group-hover:scale-[1.03]">
+                            <div class="h-6 bg-gray-50 dark:bg-white/5 border-b border-gray-100 dark:border-white/5 flex items-center px-3 gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                            </div>
+                            <div class="relative h-full">
+                                <img src="assets/images/Ekids.jpg" alt="Preview de um projeto de moda elegante" class="w-full h-full object-cover" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6">
+                                    <p class="text-[9px] font-bold text-white/90 tracking-widest uppercase">SALÃO DE FESTAS</p>
+                                    <h4 class="text-white text-lg font-bold font-display mt-1">EKIDS</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Details -->
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <p class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-2">Salão de festas</p>
+                        <h3 class="text-3xl font-bold tracking-tight font-display mb-4 text-preto dark:text-white">Espaço Kids</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-8">
+                            Redesenhamos a experiência digital da marca. Uma plataforma com transições fluidas e rápidas, exibição impecável de imagens em alta definição.
+                        </p>
+                        <div>
+                            <a href="https://ekids.vercel.app" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-preto dark:text-white border-b border-preto/20 dark:border-white/20 pb-1.5 hover:border-royal hover:text-royal dark:hover:text-royal transition-all duration-300">
+                                Visualizar caso completo
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+            <div class="space-y-40">
+                <!-- Project 2 -->
+                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                    <!-- Project Preview -->
+                    <div class="lg:col-span-7 bg-gray-50 dark:bg-[#111] rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 aspect-[16/10] relative flex items-center justify-center p-8">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-royal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="w-11/12 bg-white dark:bg-[#1c1c1e] rounded-xl shadow-2xl border border-gray-100 dark:border-white/10 aspect-video overflow-hidden transition-transform duration-700 group-hover:scale-[1.03]">
+                            <div class="h-6 bg-gray-50 dark:bg-white/5 border-b border-gray-100 dark:border-white/5 flex items-center px-3 gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                            </div>
+                            <div class="relative h-full">
+                                <img src="assets/images/RdVeiculos.jpg" alt="Preview de um projeto de venda e revenda de veículos" class="w-full h-full object-cover" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Details -->
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <p class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-2">Venda e revenda de veículos</p>
+                        <h3 class="text-3xl font-bold tracking-tight font-display mb-4 text-preto dark:text-white">RD Veiculos</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-8">
+                            Uma aplicação web complexa traduzida num design minimalista extremamente polido, intuitivo e com velocidade.
+                        </p>
+                        <div>
+                            <a href="https://rd-veiculos.vercel.app" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-preto dark:text-white border-b border-preto/20 dark:border-white/20 pb-1.5 hover:border-royal hover:text-royal dark:hover:text-royal transition-all duration-300">
+                                Visualizar caso completo
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+             <!-- Project 3 -->
+            <div class="space-y-40">
+                <!-- Project 3 -->
+                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                    <!-- Project Preview -->
+                    <div class="lg:col-span-7 bg-gray-50 dark:bg-[#111] rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 aspect-[16/10] relative flex items-center justify-center p-8">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-royal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="w-11/12 bg-white dark:bg-[#1c1c1e] rounded-xl shadow-2xl border border-gray-100 dark:border-white/10 aspect-video overflow-hidden transition-transform duration-700 group-hover:scale-[1.03]">
+                            <div class="h-6 bg-gray-50 dark:bg-white/5 border-b border-gray-100 dark:border-white/5 flex items-center px-3 gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                            </div>
+                            <div class="relative h-full">
+                                <img src="assets/images/Velox.png" alt="Preview do projeto Velox" class="w-full h-full object-cover" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Details -->
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <p class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-2">E-commerce de luxo</p>
+                        <h3 class="text-3xl font-bold tracking-tight font-display mb-4 text-preto dark:text-white">Velox</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-8">
+                            Velox é um projeto moderno focado em velocidade, inovação e experiência digital. Desenvolvido para oferecer soluções práticas e eficientes, combina design sofisticado, tecnologia atual e alta performance para criar uma plataforma intuitiva, segura e preparada para atender usuários com qualidade e agilidade.
+                        </p>
+                        <div>
+                            <a href="https://velox-gray.vercel.app" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-preto dark:text-white border-b border-preto/20 dark:border-white/20 pb-1.5 hover:border-royal hover:text-royal dark:hover:text-royal transition-all duration-300">
+                                Visualizar caso completo
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+             <!-- Project 4 -->
+            <div class="space-y-40">
+                <!-- Project 4 -->
+                <div class="group grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                    <!-- Project Preview -->
+                    <div class="lg:col-span-7 bg-gray-50 dark:bg-[#111] rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 aspect-[16/10] relative flex items-center justify-center p-8">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-royal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="w-11/12 bg-white dark:bg-[#1c1c1e] rounded-xl shadow-2xl border border-gray-100 dark:border-white/10 aspect-video overflow-hidden transition-transform duration-700 group-hover:scale-[1.03]">
+                            <div class="h-6 bg-gray-50 dark:bg-white/5 border-b border-gray-100 dark:border-white/5 flex items-center px-3 gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></span>
+                            </div>
+                            <div class="relative h-full">
+                                <img src="assets/images/Letrix.png" alt="Preview do projeto Letrix" class="w-full h-full object-cover" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Details -->
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <p class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-2">Game</p>
+                        <h3 class="text-3xl font-bold tracking-tight font-display mb-4 text-preto dark:text-white">Letrix</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-8">
+                            Um jogo interativo de palavras. Um desafio divertido para os amantes de linguagem.
+                        </p>
+                        <div>
+                            <a href="https://letrix-ten.vercel.app" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-preto dark:text-white border-b border-preto/20 dark:border-white/20 pb-1.5 hover:border-royal hover:text-royal dark:hover:text-royal transition-all duration-300">
+                                Visualizar caso completo
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+        </div>
+    </section>
+
+    <!-- Sobre Section (Concept) -->
+    <section id="sobre" class="py-32 bg-gray-50 dark:bg-[#0b0b0d] text-preto dark:text-white border-y border-gray-100 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <p class="text-xs font-bold tracking-widest text-royal uppercase mb-3">CONCEITO EXCLUSIVO</p>
+                    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight font-display mb-6 leading-tight">
+                        A engenharia digital que a sua marca merece.
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                        Na Khuli0, desenhamos arquiteturas digitais meticulosamente estruturadas para proporcionar uma experiência visual que exala alto padrão, luxo e clareza.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+                        Inspirados no minimalismo premium global, cada linha de código é esculpida para entregar o maior retorno comercial e de reputação para o seu negócio.
+                    </p>
+                </div>
+                <div class="reveal grid grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-[#121214] p-8 rounded-3xl border border-gray-100 dark:border-white/5 text-center">
+                        <span class="block text-4xl font-bold font-display text-royal mb-2">&lt;1s</span>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Carregamento</p>
+                    </div>
+                    <div class="bg-white dark:bg-[#121214] p-8 rounded-3xl border border-gray-100 dark:border-white/5 text-center">
+                        <span class="block text-4xl font-bold font-display text-royal mb-2">100%</span>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Autoral</p>
+                    </div>
+                    <div class="bg-white dark:bg-[#121214] p-8 rounded-3xl border border-gray-100 dark:border-white/5 text-center col-span-2">
+                        <span class="block text-4xl font-bold font-display text-royal mb-2">+10</span>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Projetos Executados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-royal py-28 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 font-display">
+                Pronto para tirar seu projeto do papel?
+            </h2>
+            <p class="text-blue-100 text-base sm:text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+                Eleve o padrão do seu negócio com uma interface sofisticada que comunica clareza e autoridade.
+            </p>
+            <a href="https://wa.me/5553981043015?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento" class="inline-block bg-white text-royal px-10 py-5 rounded-full font-bold text-sm hover:bg-cinza transition-all duration-300 hover:scale-[1.03] shadow-2xl shadow-black/10">
+                Solicitar orçamento
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-white dark:bg-[#050505] pt-24 pb-12 border-t border-gray-100 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-16 mb-16">
+                <div class="max-w-xs">
+                    <a href="#" class="text-xl font-bold tracking-tight font-display mb-4 inline-block text-preto dark:text-white">
+                        Khuli0
+                    </a>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        Estúdio premium de engenharia e design de interfaces para quem busca relevância digital exclusiva.
+                    </p>
+                </div>
+
+                <!-- Sitemap / Socials -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-12 lg:gap-24">
+                    <div>
+                        <h4 class="text-xs font-bold text-preto dark:text-white tracking-widest uppercase mb-6">MENU</h4>
+                        <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+                            <li><a href="#inicio" class="hover:text-preto dark:hover:text-white transition-colors">Início</a></li>
+                            <li><a href="#servicos" class="hover:text-preto dark:hover:text-white transition-colors">Serviços</a></li>
+                            <li><a href="#portfolio" class="hover:text-preto dark:hover:text-white transition-colors">Portfólio</a></li>
+                            <li><a href="#sobre" class="hover:text-preto dark:hover:text-white transition-colors">Sobre</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-preto dark:text-white tracking-widest uppercase mb-6">SOCIAL</h4>
+                        <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+                            <li><a href="https://www.instagram.com/julio_khulio/" class="hover:text-preto dark:hover:text-white transition-colors">Instagram</a></li>
+                            <li><a href="https://www.linkedin.com/in/julio-pereira-155318218" class="hover:text-preto dark:hover:text-white transition-colors">LinkedIn</a></li>
+                            <li><a href="https://wa.me/5553981043015" class="hover:text-preto dark:hover:text-white transition-colors">WhatsApp</a></li>
+                            <li><a href="https://github.com/Khuli0" class="hover:text-preto dark:hover:text-white transition-colors">GitHub</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <h4 class="text-xs font-bold text-preto dark:text-white tracking-widest uppercase mb-6">CONTATO</h4>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                            contato@khuli0.com<br>
+                            Pelotas, RS — Brasil
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-100 dark:border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400 dark:text-gray-500">
+                <p>&copy; 2026 Khuli0. Todos os direitos reservados.</p>
+                <p class="text-gray-500 dark:text-gray-600">Conectando marcas, maximizando conversões.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Logic for Theme Toggle & Interaction -->
+    <script src="js/main.js"></script>
+</body>
+</html>

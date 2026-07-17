@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Khulio Web — Landing Page
 
 Estrutura organizada do projeto (antes era um único arquivo `.html`).
@@ -36,3 +37,7 @@ python3 -m http.server 8000
   para `js/main.js`.
 - O conteúdo HTML (navbar, hero, serviços, portfólio, sobre, CTA, footer)
   permanece 100% igual, só que agora só no `index.html`, sem CSS/JS inline.
+=======
+# Khulio
+Landing page premium para estúdio de desenvolvimento web, com dark mode, animações de scroll e design responsivo. HTML + Tailwind CSS.
+>>>>>>> f7cc7e4febf62f886696ed63364ec7589b4041b3
