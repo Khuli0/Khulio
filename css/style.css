@@ -48,5 +48,5 @@ html:not(.dark) ::-webkit-scrollbar-track {
 
 /* Transition for theme switching */
 .theme-transition, .theme-transition * {
-    transition: background-color 0.5s ease, border-color 0.5s ease, text-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease;
+    transition: background-color 0.5s ease, border-color 0.5s ease, text-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease; 
 }
