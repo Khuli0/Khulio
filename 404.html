@@ -11,22 +11,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind.config.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="min-h-screen bg-white text-preto dark:bg-[#050505] dark:text-white font-sans antialiased selection:bg-royal selection:text-white theme-transition overflow-hidden">
+
     <nav class="absolute top-0 left-0 w-full z-20 py-6">
         <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold tracking-tight font-display text-preto dark:text-white" aria-label="Voltar à página inicial da Khulio">
+            <a href="index.html" class="text-xl font-bold tracking-tight font-display text-preto dark:text-white">
                 KHULIO
             </a>
 
             <button id="theme-toggle" class="p-2.5 rounded-full border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-300" aria-label="Alternar tema">
-                <svg id="theme-toggle-sun-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <svg id="theme-toggle-sun-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 010-8z" />
                 </svg>
-                <svg id="theme-toggle-moon-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+
+                <svg id="theme-toggle-moon-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                 </svg>
             </button>
@@ -36,7 +40,6 @@
     <main class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
             <div class="absolute top-1/2 left-1/2 w-[42rem] h-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-royal/15 blur-[130px]"></div>
-            <div class="absolute inset-0 opacity-[0.035] dark:opacity-[0.07] bg-[linear-gradient(rgba(37,99,235,.7)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,.7)_1px,transparent_1px)] [background-size:48px_48px]"></div>
         </div>
 
         <section class="relative z-10 max-w-3xl mx-auto text-center py-28">
@@ -46,13 +49,14 @@
             </p>
 
             <div class="relative inline-block mb-6">
-                <span class="absolute -inset-x-8 inset-y-3 rounded-full bg-royal/15 blur-2xl" aria-hidden="true"></span>
+                <span class="absolute -inset-x-8 inset-y-3 rounded-full bg-royal/15 blur-2xl"></span>
                 <h1 class="relative text-[8rem] sm:text-[12rem] leading-[.78] font-bold tracking-[-0.09em] font-display text-preto dark:text-white">404</h1>
             </div>
 
             <h2 class="text-3xl sm:text-5xl font-bold tracking-tight font-display mb-6 text-preto dark:text-white">
                 Esta página saiu do mapa.
             </h2>
+
             <p class="max-w-lg mx-auto text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-10">
                 O endereço pode estar incorreto, ou o conteúdo que você procura foi movido. Vamos te levar de volta ao caminho certo.
             </p>
@@ -60,8 +64,11 @@
             <div class="flex flex-col sm:flex-row justify-center gap-4">
                 <a href="index.html" class="inline-flex items-center justify-center gap-2 bg-royal text-white px-8 py-4 rounded-full text-sm font-semibold hover:bg-blue-700 hover:scale-[1.02] transition-all duration-300 shadow-xl shadow-royal/30">
                     Voltar ao início
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h14" /></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h14" />
+                    </svg>
                 </a>
+
                 <a href="https://wa.me/5553981043015?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20site" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm font-semibold text-preto dark:text-white border border-gray-200 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/30 hover:bg-gray-50 dark:hover:bg-white/5 transition-all duration-300">
                     Falar com a Khulio
                 </a>
@@ -85,12 +92,18 @@
             moonIcon.classList.toggle('hidden', isDark);
         };
 
-        if (localStorage.getItem('theme') === 'light') root.classList.remove('dark');
+        if (localStorage.getItem('theme') === 'light') {
+            root.classList.remove('dark');
+        }
+
         updateThemeIcon();
 
         themeToggle.addEventListener('click', () => {
             root.classList.toggle('dark');
-            localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+            localStorage.setItem(
+                'theme',
+                root.classList.contains('dark') ? 'dark' : 'light'
+            );
             updateThemeIcon();
         });
     </script>
